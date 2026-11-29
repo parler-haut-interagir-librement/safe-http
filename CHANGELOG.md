@@ -6,6 +6,16 @@ All notable changes to `phil/safe-http` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.4-alpha - 2026-11-29
+
+### Security
+
+- The messages of `FetchFailed`, `RefusedAddress`, `RefusedRedirect` and `TooManyRedirects` show an address without
+  its user information (`…@`), its query and its fragment (`?…`), where a calendar feed, a signed link or a webhook
+  keeps its secret. The message of a transport error is added with its addresses shown the same way, and that error
+  is no longer the previous exception of `FetchFailed::transport()` and `RefusedAddress::privateNetwork()`: the HTTP
+  client writes the whole address in it, which a log or a failed message would keep.
+
 ## 0.2.3-alpha - 2026-11-27
 
 ### Security
