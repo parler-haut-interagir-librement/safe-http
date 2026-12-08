@@ -6,6 +6,32 @@ All notable changes to `phil/safe-http` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-08
+
+### Added
+
+- `RequestBody::read($request, $maxBytes)`: the body of a request another site sends — a webhook, a notification, a
+  pushed token —, read to a ceiling before anything verifies it. A `Content-Length` of digits that declares more than
+  the ceiling is refused before a byte is read, compared as text so that no length is too long; the stream is then read
+  to one byte past the ceiling and no further, whatever the header said, absent, false or replaced by a chunked
+  transfer. The ceiling lies between 1 byte and `Limits::MAX_BYTES`.
+- `RequestBodyTooLarge`, with the ceiling the body passed in `$maxBytes`; its message never holds a byte of the body.
+- The fuzz target `safe-http-request-body`: any ceiling, `Content-Length` and body give the body itself or
+  `RequestBodyTooLarge`, never another exception.
+- Reading the body of a request within bounds, in `doc/request-body.md`.
+
+### Changed
+
+- The branch alias of `main` is `0.3.x-dev`, the minor version `RequestBody` opens, so that the packages that require
+  0.3 install beside the main branch.
+
+### Security
+
+- The messages of `FetchFailed`, `RefusedAddress`, `RefusedRedirect` and `TooManyRedirects`, and the addresses of a
+  transport error added to them, show an address by its origin alone, `/…` standing for its user information, path,
+  query and fragment, where they kept its path: a private Google Calendar feed holds an e-mail address and a token
+  there. Requires `phil/url` 0.1.6-alpha, whose `ShownAddress` shows them so; earlier versions are no longer accepted.
+
 ## 0.2.5-alpha - 2026-12-01
 
 ### Security
