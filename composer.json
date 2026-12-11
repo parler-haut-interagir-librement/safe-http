@@ -25,6 +25,7 @@
         "ext-mbstring": "*",
         "ext-uri": "*",
         "phil/url": "^0.1.6@dev",
+        "symfony/clock": "^8.2",
         "symfony/http-client": "^8.2",
         "symfony/http-client-contracts": "^3.8",
         "symfony/http-foundation": "^8.2",
@@ -48,7 +49,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.3.x-dev"
+            "dev-main": "0.4.x-dev"
         }
     }
 }
