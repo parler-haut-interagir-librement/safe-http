@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0b7fb61adde294defc764e8ef14c978047e49dbb35f66dcafaf85beb7739110b -->
+<!-- phil-dev source-sha256=f1ac56a2e7b3e4fc2a9001830743bc4af5e0a1c4a0b7dda36565e88fb3db725c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `phil/safe-http` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.2-alpha - 2026-12-18
+
+### Modifié
+
+- Accepte `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6 et 0.2.
 
 ## 0.5.1-alpha - 2026-12-16
 
