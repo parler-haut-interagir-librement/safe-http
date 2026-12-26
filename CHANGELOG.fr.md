@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f1ac56a2e7b3e4fc2a9001830743bc4af5e0a1c4a0b7dda36565e88fb3db725c -->
+<!-- phil-dev source-sha256=2b2973c23122daef26bc0ef19a619a4eadafe2d8d5994ad08dfe325c2680cdfa -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/safe-http` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `HtmlGuard::accepts()` dit si la page d'un autre site peut être donnée à l'analyseur HTML5 de PHP, avant de bâtir
+  l'arbre : un seul passage sur ses balises compte la mémoire et les pas que l'arbre prendrait au plus, 64 Mio par
+  défaut. Une page de 9 Kio qui laisse 250 éléments de mise en forme ouverts prend 180 Mio et tue le processus qui la
+  lit ; 1 Mio d'éléments imbriqués ou d'attributs prend des minutes. Les paquets qui lisent les pages d'autres sites la
+  consultent d'abord.
+
+### Modifié
+
+- `Retries` renvoie aussi une requête `OPTIONS` : elle est idempotente (RFC 9110 § 9.2.2), comme les autres méthodes
+  reprises.
 
 ## 0.5.2-alpha - 2026-12-18
 
